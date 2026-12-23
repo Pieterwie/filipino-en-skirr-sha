@@ -1,5 +1,5 @@
 // Bewaart de site op het toestel, zodat hij zonder internet werkt.
-const C='fili-v1',KERN=['./','manifest.webmanifest','icoon-180.png','boekje/page-flip.js'].concat(Array.from({length:20},(_,i)=>'boekje/'+String(i+1).padStart(2,'0')+'.webp'));
+const C='fili-v2',KERN=['./','manifest.webmanifest','icoon-180.png'].concat(Array.from({length:20},(_,i)=>'boekje/'+String(i+1).padStart(2,'0')+'.webp'));
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(KERN)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fili-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.endsWith('.mp4'))return;

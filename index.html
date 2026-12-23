@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1">
 <meta name="theme-color" content="#2b0f6b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -214,8 +214,16 @@ section{display:flex;flex-direction:column;gap:12px}
 .tabs button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);font-weight:700;cursor:pointer}
 .tabs button{padding:6px 2px;font-size:.88rem;line-height:1.25}.tabs button i{display:block;font-style:normal;font-size:1.15rem}
 main[data-tab="b"]>:not(.hero):not(.tabs):not(#boek){display:none}main:not([data-tab="b"])>#boek{display:none}
-#bk-w{margin:0 -8px;min-height:300px;touch-action:pan-y}#bk{margin:0 auto}
-#bk .pg{background:#1a0c40;overflow:hidden}#bk .pg img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
+#bk-w{margin:0 -8px;overflow:hidden;contain:paint;touch-action:pan-y;padding:4px 0 10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+#bk{position:relative;margin:0 auto;overflow:hidden;contain:strict;background:#1a0c40;border-radius:3px 8px 8px 3px}
+#bk .pg,#bk .fl{position:absolute;inset:0;overflow:hidden;visibility:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#bk .pg.v,#bk.om .fl{visibility:visible;will-change:transform}
+#bk .in,#bk .in img,#bk .bk{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#bk .pg.v .in,#bk.om .bk,#bk.om .gl{will-change:transform}
+#bk .fl{z-index:60}#bk .bk{background:#efe6fb;overflow:hidden}#bk .bk img{width:100%;height:100%;display:block;transform:scaleX(-1);opacity:.13}
+#bk .gl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,15,107,0) 55%,rgba(43,15,107,.05) 72%,rgba(255,255,255,.55) 86%,rgba(43,15,107,.12) 94%,rgba(43,15,107,.38))}
+#bk .sh{position:absolute;top:0;bottom:0;left:0;width:44px;visibility:hidden;pointer-events:none;will-change:transform,opacity}#bk.om .sh{visibility:visible}
+#bk .s1{z-index:59;background:linear-gradient(90deg,rgba(19,10,44,.5),rgba(19,10,44,0))}#bk .s2{z-index:58;background:linear-gradient(270deg,rgba(19,10,44,.4),rgba(19,10,44,0))}
+@media(max-width:600px){main[data-tab="b"]>.hero{display:none}main[data-tab="b"]>#boek{padding-top:calc(8px + env(safe-area-inset-top))}#bk-h{order:3}}
 .bkn{display:grid;grid-template-columns:52px 1fr 52px 52px;gap:8px;align-items:center}
 .bkn button{min-height:48px;border-radius:12px;border:1.5px solid var(--pink);background:transparent;color:var(--pink);font-size:1.3rem;font-weight:700;cursor:pointer;padding:0}.bkn button:disabled{opacity:.35}
 .bkn select{min-width:0;min-height:48px;font-size:16px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:0 10px}
@@ -317,7 +325,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 </section>
 
 <section id="boek" aria-label="Reisboekje">
-<p class="desc" id="bk-h">Veeg over de pagina om te bladeren. Met 🔍 lees je groter.</p>
+<p class="desc" id="bk-h">Veeg of tik links en rechts op de pagina. Met 🔍 lees je groter.</p>
 <div id="bk-w"><div id="bk"></div></div>
 <div class="bkn"><button type="button" id="bk-p" aria-label="Vorige pagina">‹</button><select id="bk-s" aria-label="Ga naar pagina"></select><button type="button" id="bk-z" aria-label="Pagina vergroten">🔍</button><button type="button" id="bk-n" aria-label="Volgende pagina">›</button></div>
 </section>
@@ -754,43 +762,52 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(q.af!==undefined){const k=aK+'|'+q.af;if(AS.f[k])delete AS.f[k];else AS.f[k]=1;aSave();aRender()}
   else if(q.ax!==undefined){AS.x[aK]=(AS.x[aK]||[]).filter(n=>n!==q.ax);delete AS.f[aK+'|'+q.ax];aSave();aRender()}
   else if(b.id==='an-ok'){const n=$('an-n').value.trim(),l=AS.x[aK]=AS.x[aK]||[];if(!n){$('an-n').focus();return}if(!l.includes(n))l.push(n);$('an-n').value='';aSave();aRender()}});
-// Bladerboekje, laadt pas als het tabblad opengaat
+// Bladerboekje: eigen omslag met alleen transform, zodat het op een telefoon soepel blijft
 const BP=['Cover','De route','Welke taal?','De basis','Hallo en eten','Onderweg','Feest en nood','Tellen','Gewoontes','Eén zin per eiland','Wat te eten','Weetjes','Praktisch','Paklijst','Stempels en notities','Geboekt','Reisdagen','Nog regelen','Notities','Achterkant'];
-let BF=null,bkL=0;const bSrc=i=>'boekje/'+String(i+1).padStart(2,'0')+'.webp';
-function bkNear(i){document.querySelectorAll('#bk img[data-s]').forEach(m=>{if(Math.abs(+m.dataset.i-i)<=4){m.src=m.dataset.s;m.removeAttribute('data-s')}})}
-function bkSync(){const i=BF.getCurrentPageIndex(),two=BF.getOrientation()==='landscape';$('bk-s').value=i;$('bk-p').disabled=i===0;$('bk-n').disabled=i>=BP.length-(two&&i%2?2:1);bkNear(i);try{localStorage.setItem('ph-boek',i)}catch(e){}}
-function bkOpen(){if(BF||bkL)return;bkL=1;const s=document.createElement('script');s.src='boekje/page-flip.js';
-  s.onerror=()=>{bkL=0;s.remove();$('bk-h').textContent='Het boekje kon niet laden. Check je internet en tik opnieuw op Boekje.'};
-  s.onload=()=>{let at=0;try{at=Math.max(0,Math.min(BP.length-1,parseInt(localStorage.getItem('ph-boek'))||0))}catch(e){}
-    $('bk').innerHTML=BP.map((n,i)=>`<div class="pg" data-density="${i===0||i===BP.length-1?'hard':'soft'}"><img data-i="${i}" data-s="${bSrc(i)}" alt="Pagina ${i+1}: ${n}" draggable="false"></div>`).join('');
-    $('bk-s').innerHTML=BP.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');bkNear(at);
-    BF=new St.PageFlip($('bk'),{width:444,height:630,size:'stretch',minWidth:260,maxWidth:520,minHeight:369,maxHeight:738,showCover:true,usePortrait:true,mobileScrollSupport:true,useMouseEvents:false,showPageCorners:false,maxShadowOpacity:.45,flippingTime:matchMedia('(prefers-reduced-motion: reduce)').matches?1:750,swipeDistance:20,startPage:at});
-    BF.on('flip',bkSync);BF.on('changeOrientation',()=>setTimeout(bkSync,0));BF.loadFromHTML(document.querySelectorAll('#bk .pg'));bkSync()};
-  document.head.appendChild(s)}
-// Eigen vingerbesturing: de pagina volgt de vinger en slaat om als je ver genoeg of snel veegt
-(function(){const el=$('bk-w');let g=null,busy=false;
-  const pt=(b,k,dy)=>{const e=g.dir>0?1:-1,x=g.sp+e*g.w*(1-2*k),lift=Math.sin(Math.min(1,k)*Math.PI)*g.h*.1;return{x,y:g.low?g.h-3-lift+Math.min(0,dy*.3):3+lift+Math.max(0,dy*.3)}};
-  const begin=dir=>{const R=BF.getBoundsRect(),i=BF.getCurrentPageIndex();if(dir<0&&i===0||dir>0&&$('bk-n').disabled)return false;
-    g.dir=dir;g.w=R.pageWidth;g.h=R.height;g.sp=R.left+R.pageWidth;g.low=g.y>g.top+R.height/2;g.k=0;bkNear(i+dir*2);
-    const a=pt(0,.01,0);BF.startUserTouch({x:a.x+dir*30,y:a.y});BF.userMove(a,true);return true};
-  const end=ok=>{const s=g,k0=s.k,k1=ok?.97:0,t0=performance.now(),D=180+260*Math.abs(k1-k0);busy=true;
-    (function f(n){const q=Math.min(1,(n-t0)/D),k=k0+(k1-k0)*(1-(1-q)*(1-q));g=s;BF.userMove(pt(0,Math.max(.01,k),s.dy*(1-q)),true);g=null;
-      if(q<1)requestAnimationFrame(f);else{BF.userStop({x:0,y:0});setTimeout(()=>{busy=false;bkSync()},BF.getSettings().flippingTime*.12+60)}})(t0)};
-  el.addEventListener('pointerdown',e=>{if(!BF||busy||g||!e.isPrimary||e.button)return;const q=$('bk').getBoundingClientRect();g={id:e.pointerId,x:e.clientX,y:e.clientY,top:q.top,left:q.left,wd:q.width,t:performance.now(),dir:0,dy:0,k:0}});
-  el.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
-    if(!g.dir){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;if(!begin(dx<0?1:-1)){g=null;return}try{el.setPointerCapture(e.pointerId)}catch(_){}}
-    g.dy=dy;g.k=Math.max(.01,Math.min(.97,-dx*g.dir/(g.wd*.92)));BF.userMove(pt(0,g.k,dy),true)});
-  const up=e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,ms=performance.now()-g.t;
-    if(g.dir){end(e.type==='pointerup'&&(g.k>.3||g.k>.08&&ms<350));return}
-    const f=(g.x-g.left)/g.wd;g=null;if(e.type==='pointerup'&&Math.hypot(dx,dy)<8&&ms<400){if(f>.72)$('bk-n').click();else if(f<.28)$('bk-p').click()}};
-  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})();
+const bSrc=i=>'boekje/'+String(i+1).padStart(2,'0')+'.webp';
+let BF=null;
+function bkOpen(){if(BF){BF.fit();return}
+  const el=$('bk'),box=$('bk-w'),N=BP.length;let cur=0,W=0,H=0,g=null,an=null,raf=0;
+  try{cur=Math.max(0,Math.min(N-1,parseInt(localStorage.getItem('ph-boek'))||0))}catch(e){}
+  el.innerHTML=BP.map((n,i)=>`<div class="pg" style="z-index:${N-i}"><div class="in"><img alt="Pagina ${i+1}: ${n}" draggable="false" decoding="async"></div></div>`).join('')+'<div class="sh s2"></div><div class="sh s1"></div><div class="fl"><div class="bk"><img alt="" draggable="false"><i class="gl"></i></div></div>';
+  $('bk-s').innerHTML=BP.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');
+  const pg=[...el.querySelectorAll('.pg')],inn=pg.map(x=>x.firstChild),fl=el.querySelector('.fl'),bk=fl.firstChild,bi=bk.firstChild,gl=bk.lastChild,s1=el.querySelector('.s1'),s2=el.querySelector('.s2');
+  const X=(e,x)=>{e.style.transform=`translate3d(${x}px,0,0)`};
+  const load=i=>{const m=inn[i]&&inn[i].firstChild;if(m&&!m.src){m.src=bSrc(i);if(m.decode)m.decode().catch(()=>{})}};
+  const near=i=>{for(const d of [0,1,-1,2,-2,3])load(i+d)};
+  const back=i=>{const s=bSrc(i);if(bi.getAttribute('src')!==s)bi.src=s};
+  // rust: alleen de open pagina en de buren staan klaar
+  const rest=()=>{el.classList.remove('om');pg.forEach((e,i)=>{e.classList.toggle('v',i>=cur-1&&i<=cur+1);X(e,i<cur?-W:0);X(inn[i],i<cur?W:0)});near(cur);back(cur);
+    $('bk-s').value=cur;$('bk-p').disabled=cur===0;$('bk-n').disabled=cur===N-1;try{localStorage.setItem('ph-boek',cur)}catch(e){}};
+  // e = plek van de paginarand, van W (dicht) tot -W (om). De vouw zit er precies tussenin.
+  const draw=(i,e)=>{const f=(W+e)/2;X(pg[i],f-W);X(inn[i],W-f);X(fl,f-W);X(bk,f);X(gl,-f);X(s1,f-1);X(s2,e-43);const k=Math.sin(Math.PI*f/W);s1.style.opacity=k;s2.style.opacity=Math.min(1,k*1.4)};
+  const can=d=>d>0?cur<N-1:cur>0;
+  const start=d=>{const i=d>0?cur:cur-1;load(i);load(i+1);back(i);el.classList.add('om');return{d,i,e:d>0?W:-W}};
+  const klaar=()=>{if(!an)return;cancelAnimationFrame(raf);const a=an;an=null;if(a.ok)cur+=a.d;rest()};
+  const run=(s,ok,v)=>{const a=s.e,b=(ok?s.d>0:s.d<0)?-W:W,D=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(170,Math.min(s.tik?520:400,Math.abs(b-a)/Math.max(v||0,W/260)));an={d:s.d,ok};let t0=0;
+    const f=n=>{t0=t0||n-8;const q=Math.min(1,(n-t0)/D),z=s.tik?(q<.5?2*q*q:1-2*(1-q)*(1-q)):1-Math.pow(1-q,2.4);draw(s.i,a+(b-a)*z);if(q<1)raf=requestAnimationFrame(f);else klaar()};raf=requestAnimationFrame(f)};
+  const flip=d=>{klaar();if(!can(d))return;const s=start(d);s.tik=1;draw(s.i,s.e);run(s,true)};
+  const go=i=>{klaar();cur=Math.max(0,Math.min(N-1,i));rest()};
+  const fit=()=>{const w=box.clientWidth;if(!w)return;const n=Math.round(Math.min(520,w>600?w-32:w-12));if(n===W)return;klaar();g=null;W=n;H=Math.round(W*1907/1344);el.style.width=W+'px';el.style.height=H+'px';rest()};
+  BF={flip,go,fit,at:()=>cur};
+  // Vinger: links en rechts bladert, op en neer blijft gewoon scrollen
+  box.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;klaar();g={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,px:e.clientX,pt:e.timeStamp,v:0,s:null}});
+  let want=0;const paint=()=>{want=0;if(g&&g.s)draw(g.s.i,g.s.e)};
+  box.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,dt=e.timeStamp-g.pt;
+    if(dt>0){g.v=.6*(e.clientX-g.px)/dt+.4*g.v;g.px=e.clientX;g.pt=e.timeStamp}
+    if(!g.s){if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy))return;const d=dx<0?1:-1;if(!can(d)){g=null;return}g.s=start(d);g.x=e.clientX;try{box.setPointerCapture(e.pointerId)}catch(_){}}
+    const m=(e.clientX-g.x)*1.35;g.s.e=g.s.d>0?Math.max(-W,Math.min(W,W+m)):Math.min(W,Math.max(-W,m-W));if(!want){want=1;requestAnimationFrame(paint)}});
+  const up=e=>{if(!g||e.pointerId!==g.id)return;const h=g;g=null;
+    if(h.s){const v=e.timeStamp-h.pt>90?0:h.v,s=h.s,ver=s.d>0?(W-s.e)/(2*W):(s.e+W)/(2*W),mee=-v*s.d;run(s,e.type==='pointerup'?mee>.25||mee>-.25&&ver>.3:false,Math.abs(v)*1.35);return}
+    if(e.type==='pointerup'&&Math.hypot(e.clientX-h.x,e.clientY-h.y)<8&&e.timeStamp-h.t<400){const q=el.getBoundingClientRect(),f=(e.clientX-q.left)/W;if(f>.6)flip(1);else if(f<.4)flip(-1)}};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);addEventListener('resize',fit);fit()}
 function bzClose(){$('bz').hidden=true;document.body.style.overflow='';$('bk-z').focus()}
-$('bk-p').onclick=()=>BF&&BF.flipPrev();$('bk-n').onclick=()=>BF&&BF.flipNext();
-$('bk-s').onchange=e=>{if(BF){bkNear(+e.target.value);BF.turnToPage(+e.target.value);bkSync()}};
-$('bk-z').onclick=()=>{if(!BF)return;const i=BF.getCurrentPageIndex();$('bz-i').src=bSrc(i);$('bz-i').alt='Pagina '+(i+1)+': '+BP[i];$('bz').hidden=false;$('bz').scrollTo(0,0);document.body.style.overflow='hidden';$('bz-x').focus()};
+$('bk-p').onclick=()=>BF&&BF.flip(-1);$('bk-n').onclick=()=>BF&&BF.flip(1);
+$('bk-s').onchange=e=>BF&&BF.go(+e.target.value);
+$('bk-z').onclick=()=>{if(!BF)return;const i=BF.at();$('bz-i').src=bSrc(i);$('bz-i').alt='Pagina '+(i+1)+': '+BP[i];$('bz').hidden=false;$('bz').scrollTo(0,0);document.body.style.overflow='hidden';$('bz-x').focus()};
 $('bz-x').onclick=bzClose;
-document.addEventListener('keydown',e=>{if(!$('bz').hidden){if(e.key==='Escape')bzClose();return}if(!BF||document.querySelector('main').dataset.tab!=='b'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')BF.flipNext();if(e.key==='ArrowLeft')BF.flipPrev()});
-function kTab(v){document.querySelector('main').dataset.tab=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));if(v!=='r'){stopPlay();$('vid').pause()}if(v==='k')kRender();if(v==='a')aRender();if(v==='x')xRender();scrollTo(0,0);if(v==='b'){if(BF)BF.update();else bkOpen()}try{history.replaceState(null,'',v==='k'?'#kosten':v==='a'?'#doen':v==='b'?'#boekje':v==='x'?'#extra':location.pathname+location.search)}catch(e){}}
+document.addEventListener('keydown',e=>{if(!$('bz').hidden){if(e.key==='Escape')bzClose();return}if(!BF||document.querySelector('main').dataset.tab!=='b'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')BF.flip(1);if(e.key==='ArrowLeft')BF.flip(-1)});
+function kTab(v){document.querySelector('main').dataset.tab=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));if(v!=='r'){stopPlay();$('vid').pause()}if(v==='k')kRender();if(v==='a')aRender();if(v==='x')xRender();scrollTo(0,0);if(v==='b')bkOpen();try{history.replaceState(null,'',v==='k'?'#kosten':v==='a'?'#doen':v==='b'?'#boekje':v==='x'?'#extra':location.pathname+location.search)}catch(e){}}
 const kNum=q=>{const n=parseFloat(String(q).replace(',','.'));return isFinite(n)&&n>=0?n:null};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.t)kTab(b.dataset.t);
