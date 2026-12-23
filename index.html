@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Filipijnen">
 <title>Filipijnen-route jan–feb 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="icon" type="image/png" href="icoon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -251,6 +254,43 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
 .gmpl .chip,.gmgo{min-height:44px}
 .gmgo{display:flex;align-items:center;justify-content:center;margin:10px 12px 0;border-radius:10px;background:var(--cyan);color:#06262a;font-weight:700;text-decoration:none;text-align:center;padding:0 12px}
 .gmn{margin:0;padding:8px 14px 0;font-size:.86rem;color:var(--muted)}
+.sun{right:-46px;bottom:-128px}
+.tabs{grid-template-columns:repeat(5,1fr)}
+@media(max-width:600px){.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:4px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#1a0c40;border-top:1.5px solid var(--line)}
+ .tabs button{min-height:52px;border-color:transparent;background:transparent;font-size:.78rem}.tabs button[aria-selected="true"]{border-color:transparent;background:#3a1a72}
+ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}}
+@media(min-width:601px){.tabs{position:sticky;top:0;padding:8px 0;background:var(--bg);z-index:40}}
+main[data-tab="x"]>:not(.hero):not(.tabs):not(#extra){display:none}main:not([data-tab="x"])>#extra{display:none}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}
+.fold>summary h2{font-size:1.1rem}.fold>summary span{color:var(--muted);font-size:.88rem;font-weight:600;white-space:nowrap}.fold>summary::after,.more>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid var(--cyan);border-bottom:2.5px solid var(--cyan);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.fold[open]>summary::after,.more[open]>summary::after{transform:rotate(-135deg);margin-top:6px}.fold>*:not(summary){margin-top:10px}
+.more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:.94rem;color:var(--muted);font-weight:600}.more>summary>span{min-width:0}.more>summary b{color:var(--ink)}.more>summary>span>*{display:block}
+.more .in{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.trav .more>summary .d{display:block}.trav .more .in>.d{display:none}
+.nu{background:linear-gradient(100deg,#2b0f6b,#8a1d8f 55%,#ff4fa3);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center}
+.nu .n1{grid-row:1/3;width:auto;height:auto;background:none;border-radius:0;color:var(--yellow);font:400 2.6rem/1 var(--display);text-align:center}.nu .n1 small{display:block;font:700 .72rem var(--body);letter-spacing:.06em;margin-top:4px}
+.nu b{font-size:1.08rem}.nu p{margin:0;font-size:.93rem;color:#ffe9fb}
+.xb{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.xb input,.xb select{min-height:50px;font-size:16px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;min-width:0;width:100%}
+.xb .big{font:400 1.7rem var(--display)}.pe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pe label,.xl{font-size:.84rem;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.qk{display:flex;flex-wrap:wrap;gap:8px}.qk .chip{min-height:44px}
+.pk{list-style:none;margin:0;padding:0}.pk li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.pk label{flex:1;display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}.pk input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--pink)}.pk input:checked+span{color:var(--muted);text-decoration:line-through}
+.pk .rm,.zi .sp{width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer;flex:none}
+.pbar{height:10px;border-radius:9px;background:var(--panel2);overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:width .3s}
+.zi{list-style:none;margin:0;padding:0}.zi li{display:flex;border-bottom:1px solid var(--line)}.zi .z{flex:1;text-align:left;background:none;border:0;padding:10px 0;min-height:56px;cursor:pointer}.zi .z b{display:block;font-size:1.08rem}.zi .z small{color:var(--muted);font-size:.9rem}
+#zo{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#2b0f6b,#8a1d8f 45%,#ff4fa3 80%,#ff9a3d);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;border:0;width:100%;color:#fff;cursor:pointer}#zo[hidden]{display:none}#zo b{font:400 clamp(2.4rem,13vw,5rem)/1.12 var(--display);text-shadow:3px 3px 0 #5a1284;overflow-wrap:anywhere}#zo span{font-size:1.15rem}
+.rad{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px auto}.rad::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-13px;border:13px solid transparent;border-top:24px solid var(--yellow);border-bottom:0;z-index:2}
+.rad svg{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 28px rgba(255,79,163,.45)}.rad text{font:400 15px var(--display);fill:#fff;text-anchor:middle}
+#x-p{overflow-x:clip}
+.uit{min-height:2.4em;text-align:center;font:400 1.35rem/1.25 var(--display);color:var(--yellow);margin:0}
+.btn.vol{background:var(--pink);color:#1a0838;min-height:52px;font-size:1.05rem}
+.ka{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ka li{display:grid;grid-template-columns:1fr 48px 48px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.ka b{display:block}.ka span{letter-spacing:.05em;font-size:1.1rem;overflow-wrap:anywhere}
+.ka button{height:48px;border-radius:12px;border:1.5px solid var(--pink);background:none;color:var(--pink);font-size:1.4rem;font-weight:700;cursor:pointer}
+.opd{background:linear-gradient(120deg,#8a1d8f,#ff4fa3);border-radius:14px;padding:18px;text-align:center;font-weight:600;font-size:1.1rem;min-height:92px;display:grid;place-items:center}
+.qa{display:flex;flex-direction:column;gap:8px}.qa button{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);font-weight:600;cursor:pointer}.qa .g{border-color:var(--ok);color:var(--ok)}.qa .f{border-color:var(--bad);color:var(--bad)}
+.off{font-size:.84rem;color:var(--muted);margin:0}
+.kl summary.t{align-items:center;min-height:44px}.kl li{gap:0}.kl details[open] .kr{margin-top:10px}.kl summary small.q{color:var(--warn);font-weight:700}
 .step.lk{border-color:var(--ok);padding:0 4px 0 10px;min-height:46px}.step.lk span{font-size:1rem}
 .fld input:disabled{opacity:1;border-color:var(--ok);color:var(--muted);-webkit-text-fill-color:var(--muted)}
 .tms{margin-top:4px;border-top:1.5px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
@@ -268,7 +308,13 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
   <h1>Filipijnen</h1>
 </header>
 
-<div class="tabs" role="tablist"><button type="button" role="tab" data-t="r" aria-selected="true"><i>🗺️</i>Route</button><button type="button" role="tab" data-t="a" aria-selected="false"><i>🤿</i>Doen</button><button type="button" role="tab" data-t="k" aria-selected="false"><i>💶</i>Kosten</button><button type="button" role="tab" data-t="b" aria-selected="false"><i>📖</i>Boekje</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-t="r" aria-selected="true"><i>🗺️</i>Route</button><button type="button" role="tab" data-t="a" aria-selected="false"><i>🤿</i>Doen</button><button type="button" role="tab" data-t="k" aria-selected="false"><i>💶</i>Kosten</button><button type="button" role="tab" data-t="b" aria-selected="false"><i>📖</i>Boekje</button><button type="button" role="tab" data-t="x" aria-selected="false"><i>🎲</i>Extra</button></div>
+
+<section id="extra" aria-label="Extra">
+<div class="anav" id="x-nav" role="group" aria-label="Kies een onderdeel"></div>
+<div id="x-p"></div>
+<p class="off" id="x-off"></p>
+</section>
 
 <section id="boek" aria-label="Reisboekje">
 <p class="desc" id="bk-h">Veeg over de pagina om te bladeren. Met 🔍 lees je groter.</p>
@@ -290,6 +336,7 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
 <h2>Kosten tot nu toe</h2>
 <div class="kpis" id="k-top"></div>
 <p class="desc" id="k-mis"></p>
+<p class="desc">Tik op een regel om het bedrag aan te passen.</p>
 <h2>Geboekt</h2><ul class="kl" id="k-a"></ul>
 <h2>Nog te boeken</h2><ul class="kl" id="k-b"></ul>
 <h2>Uitgave toevoegen</h2>
@@ -297,6 +344,8 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
 <p class="foot">± is een schatting. Omgerekend met de koers van 23 december 2026: € 1 = $ 1,0678 en ₱ 68,59. Eten, drank en uitjes zitten er niet in. Wat je hier invult blijft alleen op dit toestel staan.</p>
 <button class="tog" id="k-res" type="button">Zet kosten terug naar het begin</button>
 </section>
+
+<div class="nu" id="nu" aria-live="polite"></div>
 
 <section aria-label="Kaart" class="mapsec">
 <figure>
@@ -313,7 +362,7 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
 <div class="mapbar"><span class="grp"><button class="chip play" id="film" type="button">🎬 Speel reis af</button><button class="chip" id="play" type="button">▶ Op kaart</button><button class="chip" id="gm-o" type="button">📍 Google Maps</button></span><span class="grp" role="group" aria-label="Wat de kaart toont"><button class="chip" type="button" data-layer="h" aria-pressed="true">🛏 Hostels</button><button class="chip" type="button" data-layer="l" aria-pressed="false">🏡 Villa's</button></span></div>
 <p class="cap" id="cap">Zoom in op een stop en Google Maps opent met je verblijf.</p>
 <div id="panel"></div>
-<ul class="legend">
+<details class="more" style="padding:0 14px;border-top:1.5px solid var(--line)"><summary><span>Uitleg bij de kaart</span></summary><ul class="legend" style="border:0;padding:4px 0 12px">
   <li><svg class="sw" viewBox="0 0 26 10"><path class="fl" d="M1 8Q13 -3 25 8"/></svg>Rechtstreekse vlucht</li>
   <li><svg width="14" height="14" viewBox="0 0 14 14"><rect class="hub" x="3" y="3" width="8" height="8" transform="rotate(45 7 7)"/></svg>Overstap (Cebu)</li>
   <li><svg class="sw" viewBox="0 0 26 10"><path class="fy" d="M1 5H25"/></svg>Ferry of boot</li>
@@ -322,12 +371,12 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
   <li><svg width="17" height="17"><use href="#disco" width="17" height="17"/></svg>Partyplek</li>
   <li><b>n</b> = nachten</li>
   <li>🛏 hostel of 🏡 villa voor 4</li>
-</ul>
+</ul></details>
 </figure>
 </section>
 
 <section aria-label="Wat staat vast">
-<h2>Wat staat vast</h2>
+<details class="fold"><summary><h2>Wat staat vast</h2><span>5 geboekt</span></summary>
 <ul class="fix">
   <li class="v"><span class="hd"><b>✈️ Amsterdam → Manila</b><span class="pil">🔒 Geboekt</span></span><span class="big">zo 17 jan 20:00 → ma 18 jan 21:30</span><p>Oman Air WY172 en WY843, 1 overstap in Oman, 18 u 30.</p></li>
   <li class="v"><span class="hd"><b>✈️ Manila → Amsterdam</b><span class="pil">🔒 Geboekt</span></span><span class="big">zo 14 feb 07:15 → 18:35</span><p>Oman Air WY844 en WY171, 1 overstap in Oman, 18 u 20.</p></li>
@@ -335,8 +384,8 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
   <li class="v"><span class="hd"><b>🛏️ Coron</b><span class="pil">🔒 Geboekt</span></span><span class="big">do 28 → zo 31 jan, 3 nachten</span><p>Outpost Hostel, 4 personen.</p></li>
   <li class="v"><span class="hd"><b>🏡 Siargao</b><span class="pil">🔒 Geboekt</span></span><span class="big">zo 7 → za 13 feb, 6 nachten</span><p>Kalaw Hideaway in General Luna, met zwembad, bij Cloud 9. Inchecken na 14:00, uitchecken om 10:00.</p></li>
   <li class="c"><span class="hd"><b>⛵ Tao-expeditie</b><span class="pil">Datum checken</span></span><span class="big">zo 24 → do 28 jan, 4 nachten</span><p>Tussen El Nido en Coron past alleen de tour van 4 nachten (Original). Briefing za 23 jan 18:00 in El Nido, start zo 07:30, rond 12:00 in Coron op do 28 jan. Check of dit in je bevestiging staat.</p></li>
-</ul>
-<h2>Uitgezocht, nog boeken</h2>
+</ul></details>
+<details class="fold"><summary><h2>Nog boeken</h2><span>6 dingen</span></summary>
 <ul class="fix">
   <li class="o"><span class="hd"><b>🛏️ Manila</b><span class="pil">18 → 19 jan</span></span><p><a href="https://www.booking.com/Share-LQdY4d">Shell Residences MOA</a>, dicht bij het vliegveld. € 41 totaal voor 3, met 4 opnieuw checken.</p></li>
   <li class="o"><span class="hd"><b>✈️ Manila → Puerto Princesa</b><span class="pil">di 19 jan</span></span><p>PAL 09:00 → 10:20, ± € 52 p.p. Van de gevonden vluchten ben je alleen hiermee voor zonsondergang in El Nido.</p></li>
@@ -344,10 +393,10 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
   <li class="o"><span class="hd"><b>🛏️ Bohol Coco Farm</b><span class="pil">3 → 5 feb</span></span><p>Bed in een dorm, ± € 14 p.p. per nacht. De eerder bekeken data (2 → 4 feb) passen niet meer.</p></li>
   <li class="o"><span class="hd"><b>🛏️ Malapascua, Camiguin, Manila</b><span class="pil">nog kiezen</span></span><p>Malapascua 31 jan → 3 feb, Camiguin 5 → 7 feb, Manila 13 → 14 feb.</p></li>
   <li class="o"><span class="hd"><b>📝 eTravel</b><span class="pil">vanaf 72 uur vooraf</span></span><p>Verplichte, gratis registratie voor de Filipijnen via <a href="https://etravel.gov.ph/">etravel.gov.ph</a>.</p></li>
-</ul>
+</ul></details>
 </section>
 
-<section aria-label="Instellingen en totalen">
+<section aria-label="Instellingen en totalen"><details class="fold"><summary><h2>Nachten schuiven</h2><span id="s-j"></span></summary>
   <p class="desc">🔒 = ligt vast. Alleen de 7 nachten tussen Coron en Siargao kun je nog verdelen: Malapascua, Bohol en Camiguin. Een nacht die je weghaalt wordt een joker voor een van die drie.</p>
   <div class="bar">
     <label class="fld" for="d-start">🔒 Aankomst Manila<input type="date" id="d-start" disabled></label>
@@ -363,6 +412,7 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
     <div class="kpi"><span class="k">Vluchten</span><span class="v" id="k-f-v"></span><span class="s" id="k-f-s"></span></div>
     <div class="kpi"><span class="k">Slapen</span><span class="v" id="k-c-v"></span><span class="s" id="k-c-s"></span></div>
   </div>
+</details>
 </section>
 
 <section>
@@ -372,17 +422,18 @@ main[data-tab="k"]>:not(.hero):not(.tabs):not(#kosten),main[data-tab="a"]>:not(.
 </section>
 
 <section>
-<h2>Weer in januari en februari</h2>
+<details class="fold"><summary><h2>Weer in jan en feb</h2><span>droog tot nat</span></summary>
 <ul class="notes">
   <li class="good"><b>Palawan: droog seizoen</b>El Nido, de Tao-route en Coron zitten in hun beste periode. De noordoostmoesson kan de zee op open oversteken wel ruw maken.</li>
   <li class="mid"><b>Malapascua en Bohol: wisselend</b>Regen valt hier gelijkmatig over het jaar. Reken op buien, zelden op hele regendagen.</li>
   <li class="wet"><b>Siargao: natste tijd van het jaar</b>Gemiddeld ± 800 mm in januari en ± 650 mm in februari. Siargao zit daarom achteraan. Neem op 13 feb een vroege vlucht, want er is geen buffernacht.</li>
   <li><b>Eerst boeken</b>De vluchten Busuanga–Cebu en Camiguin–Cebu. Dat zijn kleine propellervliegtuigen.</li>
-</ul>
+</ul></details>
 </section>
 
-<p class="foot">Reistijden zijn deur tot deur. Vertrektijden zijn opgezocht op 23 december 2026 en komen uit dienstregelingen en jullie eigen screenshots. Ze kunnen per dag verschillen, dus controleer ze voor jouw datum voordat je boekt. Hostelscores en prijzen komen uit je eigen Hostelworld-lijst. Villa's zijn Airbnb-vermeldingen voor 4 gasten; controleer prijs en beschikbaarheid voor jouw data. Je aanpassingen blijven alleen in deze browser bewaard.</p>
+<p class="foot">Reistijden zijn deur tot deur. Vertrektijden zijn opgezocht op 23 december 2026 en komen uit dienstregelingen en jullie eigen screenshots. Ze kunnen per dag verschillen, dus controleer ze voor jouw datum voordat je boekt. Hostelscores en prijzen komen uit je eigen Hostelworld-lijst. Villa's zijn Airbnb-vermeldingen voor 4 gasten; controleer prijs en beschikbaarheid voor jouw data. Je aanpassingen blijven alleen op dit toestel bewaard.</p>
 </main>
+<button id="zo" type="button" hidden aria-label="Sluit de grote tekst"></button>
 <div id="bz" hidden role="dialog" aria-modal="true" aria-label="Vergrote pagina"><button id="bz-x" type="button">✕ Sluiten</button><img id="bz-i" alt=""></div>
 
 <script>
@@ -543,6 +594,12 @@ function calc(){
 }
 function legHTML(r){return `<span class="d">${fmt(r.legDate)} · ± ${r.leg.h} uur</span><ul class="steps">${r.leg.st.map(a=>`<li><span>${a[0]}</span><span>${a[1]}</span></li>`).join('')}</ul><div class="tags">${r.tags.map(t=>`<span class="tag ${t[0]}">${t[1]}</span>`).join('')}</div>${r.tm?`<div class="tms"><h4>Handige vertrektijden</h4><ul>${r.tm.map(a=>`<li><span>${TI[a[0]]}</span><span>${a[1]}</span></li>`).join('')}</ul></div>`:''}`}
 const intl=(d,a,b)=>`<li class="trav intl"><span class="tb">✈️ Geboekt</span><span class="d">${d}</span><span><b>${a}</b></span><span class="desc">${b}</span></li>`;
+const rO=new Set();
+document.addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.o;if(o){if(e.target.open)rO.add(o);else rO.delete(o)}},true);
+const more=(o,s,b)=>`<details class="more" data-o="${o}"${rO.has(o)?' open':''}><summary><span>${s}</span></summary><div class="in">${b}</div></details>`;
+const stayHTML=r=>{const h=cardHTML(r,false),i=h.indexOf('<!--m-->');if(i<0)return h;const x=r.x,nm=x.h?x.h[r.hi][0]:x.tao?'Basiskampen op de eilanden':'Slaapplek nog kiezen';
+  return h.slice(0,i)+(x.bk?`<div class="tags"><span class="tag ok">🔒 ${x.bk}</span></div>`:'')+more('s-'+x.k,(nm.startsWith('🏡')?'':x.h?'🛏️ ':'')+nm,h.slice(i+8).replace(/^<div class="tags"><span class="tag ok">.*?<\/div>/,''))};
+const travHTML=(r,van)=>{const b=r.tm&&r.tm.find(a=>a[0]==='ok');return more('t-'+r.x.k,`<span class="d">${fmt(r.legDate)} · ± ${r.leg.h} uur</span><b>${van} → ${r.x.name}</b>${b?`<span>🕐 ${b[1].split('. ')[0]}</span>`:''}`,legHTML(r))};
 function cardHTML(r,pan){
   const x=r.x;
   if(!r.on){const can=J>=x.min;return `<div class="top"><span class="n">–</span><div class="ttl"><h3>${x.name}</h3>${pan?'<span class="when">Overgeslagen</span>':''}</div><button class="tog" type="button" data-tog="${x.k}"${can?'':' disabled'}>${can?'Toevoegen':'Geen jokers'}</button></div>`}
@@ -551,13 +608,25 @@ function cardHTML(r,pan){
   const lx=x.lux&&!x.bk?`<p class="lux">🏡 <b>${x.lux[0]}</b> ${x.lux[1]}</p>`:'';
   return `<div class="top"><span class="n">${x.tao?'⛵':r.num}</span><div class="ttl"><h3>${x.name}${x.party?' '+DISCO:''}</h3><span class="when">${when}</span></div>
     ${x.lock?`<div class="step lk" title="Ligt vast"><span aria-label="Ligt vast">🔒</span><output>${n}<small>${n===1?"nacht":"nachten"}</small></output></div>`:`<div class="step"><button type="button" data-d="-1" data-k="${x.k}" aria-label="Nacht minder in ${x.name}, levert een joker op"${n<=x.min?' disabled':''}>−</button><output>${n}<small>${n===1?'nacht':'nachten'}</small></output><button type="button" data-d="1" data-k="${x.k}" aria-label="Joker inzetten in ${x.name}"${n>=x.max||J<=0?' disabled':''}>+</button></div>`}</div>
-    ${x.bk?`<div class="tags"><span class="tag ok">🔒 ${x.bk}</span></div>`:""}<p class="desc">${x.desc}</p>${!pan&&x.loc?`<div class="row"><button class="tog" type="button" data-g="${x.loc}">📍 Toon op Google Maps</button></div>`:""}${hs}${lx}${pan&&r.leg?`<div class="leg in">${legHTML(r)}</div>`:''}${x.opt?`<div class="row"><button class="tog" type="button" data-tog="${x.k}">Overslaan, ${n} ${n===1?'joker':'jokers'} terug</button></div>`:''}`;
+    <!--m-->${x.bk?`<div class="tags"><span class="tag ok">🔒 ${x.bk}</span></div>`:""}<p class="desc">${x.desc}</p>${!pan&&x.loc?`<div class="row"><button class="tog" type="button" data-g="${x.loc}">📍 Toon op Google Maps</button></div>`:""}${hs}${lx}${pan&&r.leg?`<details class="more" data-o="p-${x.k}"${rO.has("p-"+x.k)?" open":""}><summary><span>Zo kom je er · ${fmt(r.legDate)}</span></summary><div class="leg in">${legHTML(r)}</div></details>`:''}${x.opt?`<div class="row"><button class="tog" type="button" data-tog="${x.k}">Overslaan, ${n} ${n===1?'joker':'jokers'} terug</button></div>`:''}`;
 }
+// Wat nu: aftellen, of tijdens de reis de plek van vandaag en de eerstvolgende stap
+function nuRender(R){const nu=new Date(),d0=new Date(nu.getFullYear(),nu.getMonth(),nu.getDate(),12),D=v=>Math.round((pd(v)-d0)/DAY),go=D('2027-01-17'),end=D('2027-02-14');
+  const set=(a,b,c,d)=>{$('nu').innerHTML=`<div class="n1">${a}<small>${b}</small></div><b>${c}</b><p>${d}</p>`};
+  const TO=[['2027-01-31','vlucht Busuanga → Cebu'],['2027-02-07','vluchten naar Siargao']];
+  if(go>0)return set(go,go===1?'NACHT':'NACHTEN','slapen tot vertrek',go<=3?'Vul nu eTravel in en check je paklijst.':'Eerst boeken: '+TO.map(q=>q[1]).join(' en ')+'.');
+  if(go===0)return set('✈️','VANDAAG','We gaan!','Vertrek 20:00 van Schiphol, wees er rond 17:00.');
+  if(end<0)return set('🌴','KLAAR','Wat een reis','Ingat! Tot de volgende keer.');
+  const on=R.rows.filter(q=>q.on),hier=on.filter(q=>q.a<=d0&&q.b>d0)[0],vandaag=on.filter(q=>q.leg&&+q.legDate===+d0)[0],nx=on.filter(q=>q.a>d0)[0];
+  if(end===0)return set('✈️','VANDAAG','Naar huis','Vlucht om 07:15, wees rond 04:15 op het vliegveld.');
+  if(vandaag){const b=vandaag.tm&&vandaag.tm.find(a=>a[0]==='ok');return set('🧳','REISDAG','Vandaag naar '+vandaag.x.name,b?b[1]:'± '+vandaag.leg.h+' uur onderweg.')}
+  const nd=nx?Math.round((nx.a-d0)/DAY):0,vn=hier?hier.x.name:'Onderweg';
+  set('Dag '+(1-go),'VAN 29',vn,nx?(nd===1?'Morgen':'Over '+nd+' dagen')+' naar '+nx.x.name+'.':'Laatste stop voor de vlucht naar huis.')}
 function render(){
   const R=calc(); J=R.j; SEQ=R.seq;
-  $('route').innerHTML=intl('zo 17 jan · 20:00 → ma 18 jan · 21:30','Amsterdam → Manila','Oman Air WY172 en WY843, overstap in Oman. Wees rond 17:00 op Schiphol.')+R.rows.map(r=>{
-    const leg=r.on&&r.leg?`<li class="trav"><span class="tb">🧳 Reisdag</span>${legHTML(r)}</li>`:'';
-    return leg+`<li class="card stay${r.x.tao?' tao':''}${r.on?'':' off'}${r.x.k===sel?' selc':''}">${cardHTML(r,false)}</li>`}).join('')+intl('zo 14 feb · 07:15 → 18:35','Manila → Amsterdam','Oman Air WY844 en WY171, overstap in Oman. Wees rond 04:15 op het vliegveld.');
+  let van='';$('route').innerHTML=intl('zo 17 jan · 20:00 → ma 18 jan · 21:30','Amsterdam → Manila','Oman Air WY172 en WY843, overstap in Oman. Wees rond 17:00 op Schiphol.')+R.rows.map(r=>{
+    const leg=r.on&&r.leg?`<li class="trav"><span class="tb">🧳 Reisdag</span>${travHTML(r,van)}</li>`:'';if(r.on&&!r.x.tao)van=r.x.name;
+    return leg+`<li class="card stay${r.x.tao?' tao':''}${r.on?'':' off'}${r.x.k===sel?' selc':''}">${stayHTML(r)}</li>`}).join('')+intl('zo 14 feb · 07:15 → 18:35','Manila → Amsterdam','Oman Air WY844 en WY171, overstap in Oman. Wees rond 04:15 op het vliegveld.');
   $('route').dataset.f=flt;document.querySelectorAll('[data-f]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.f===flt)});
   $('f-s').textContent='Verblijf · '+R.used+' n';$('f-t').textContent='Reisdagen · '+R.legs;
   const sr=R.rows.find(r=>r.x.k===sel);
@@ -582,7 +651,8 @@ function render(){
   $('k-f-v').textContent=R.fl; $('k-f-s').textContent=R.ov===0?'Geen overstap':R.ov+(R.ov===1?' overstap':' overstappen')+' in Cebu';
   $('k-c-v').textContent='± '+eur(R.cost); $('k-c-s').textContent='Voor '+st.p+(st.p===1?' persoon':' personen')+' · '+R.costN+' van '+R.sleepN+' nachten met prijs';
   $('d-p').value=st.p; $('bud').textContent='Villabudget: € 100 p.p. per nacht, dus € '+(100*st.p)+' voor '+st.p+(st.p===1?' persoon':' personen')+'.';
-  $('eyebrow').textContent=fmt(R.start)+' – '+fmt(R.end)+' · vanaf Manila';
+  $('s-j').textContent=J>0?'🃏 '+J+' over':R.used+' nachten';nuRender(R);
+  $('eyebrow').textContent=fmt(R.start)+' – '+fmt(R.end)+' 2027';
   $('d-start').value=st.start; $('d-end').value=st.end;
   $('mapwrap').classList.toggle('is3d',!!st.d3);$('z-3d').setAttribute('aria-pressed',!!st.d3);if($('veh').style.display==='none')crewHome();
 }
@@ -658,15 +728,15 @@ let KS={o:{},x:[]};try{const q=JSON.parse(localStorage.getItem('ph-kosten-v1'));
 const kSave=()=>{try{localStorage.setItem('ph-kosten-v1',JSON.stringify(KS))}catch(e){}};
 const esc=q=>String(q).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kAll=()=>KO.map(k=>{const o=KS.o[k.id]||{};return Object.assign({},k,o,{e:'v' in o?0:k.e})}).concat(KS.x);
-function kSet(id,c){const x=KS.x.find(q=>q.id===id);if(x)Object.assign(x,c);else KS.o[id]=Object.assign(KS.o[id]||{},c);kSave();kRender()}
+function kSet(id,c){const x=KS.x.find(q=>q.id===id);if(x)Object.assign(x,c);else KS.o[id]=Object.assign(KS.o[id]||{},c);if('d' in c||'v' in c)rO.add('k-'+id);kSave();kRender()}
 function kRender(){const P=st.p,L=kAll(),pp=k=>k.v==null?null:k.u==='p'?k.v:k.v/P;
   const sum=f=>L.filter(f).reduce((a,k)=>a+(pp(k)||0),0),A=sum(k=>k.d),B=sum(k=>!k.d),est=L.some(k=>k.d&&k.e)?'± ':'';
   const nb=L.filter(k=>k.d&&k.v==null).length;
   const box=(a,b,c,z)=>`<div class="kpi ${z||''}"><span class="k">${a}</span><span class="v">${b}</span><span class="s">${c}</span></div>`;
   $('k-top').innerHTML=box('Geboekt p.p.',est+eur(A),nb?nb+' boekingen nog zonder bedrag':'per persoon',nb?'warn':'ok')+box('Geboekt samen',est+eur(A*P),'voor '+P+' personen','ok')+box('Komt nog p.p.','± '+eur(B),'nog te boeken')+box('Totaal p.p.','± '+eur(A+B),'zonder eten en uitjes');
   const m=L.filter(k=>k.v==null);$('k-mis').textContent=m.length?'Nog zonder bedrag, dus niet meegeteld: '+m.map(k=>k.n.replace(/^\S+ /,'').replace(/, \d+ nachten/,'')).join(', ')+'.':'Alle bedragen zijn ingevuld.';
-  const row=k=>`<li class="${k.d?'d':''}${k.v==null?' q':''}"><div class="t"><span><b>${esc(k.n)}</b><small>${esc(k.s||'')}</small></span><span class="pp">${k.v==null?'?':(k.e?'± ':'')+eur(pp(k))+'<small>p.p.</small>'}</span></div>
-   <div class="kr"><label>€<input type="number" inputmode="decimal" min="0" step="0.01" data-kv="${k.id}" value="${k.v==null?'':k.v}" placeholder="bedrag" aria-label="Bedrag ${esc(k.n)}"></label><select data-ku="${k.id}" aria-label="Per persoon of totaal"><option value="t"${k.u==='t'?' selected':''}>groep</option><option value="p"${k.u==='p'?' selected':''}>p.p.</option></select><button class="tog${k.d?' on':''}" type="button" data-kd="${k.id}" aria-pressed="${!!k.d}">${k.d?'✓ Geboekt':'Geboekt?'}</button>${k.own?`<button class="tog" type="button" data-kx="${k.id}" aria-label="Verwijder ${esc(k.n)}">✕</button>`:''}</div></li>`;
+  const row=k=>`<li class="${k.d?'d':''}${k.v==null?' q':''}"><details data-o="k-${k.id}"${rO.has('k-'+k.id)?' open':''}><summary class="t"><span><b>${esc(k.n)}</b><small${k.v==null?' class="q"':''}>${k.v==null?'Tik om bedrag in te vullen':esc(k.s||'')}</small></span><span class="pp">${k.v==null?'?':(k.e?'± ':'')+eur(pp(k))+'<small>p.p.</small>'}</span></summary>
+   <div class="kr"><label>€<input type="number" inputmode="decimal" min="0" step="0.01" data-kv="${k.id}" value="${k.v==null?'':k.v}" placeholder="bedrag" aria-label="Bedrag ${esc(k.n)}"></label><select data-ku="${k.id}" aria-label="Per persoon of totaal"><option value="t"${k.u==='t'?' selected':''}>groep</option><option value="p"${k.u==='p'?' selected':''}>p.p.</option></select><button class="tog${k.d?' on':''}" type="button" data-kd="${k.id}" aria-pressed="${!!k.d}">${k.d?'✓ Geboekt':'Geboekt?'}</button>${k.own?`<button class="tog" type="button" data-kx="${k.id}" aria-label="Verwijder ${esc(k.n)}">✕</button>`:''}</div></details></li>`;
   $('k-a').innerHTML=L.filter(k=>k.d).map(row).join('');$('k-b').innerHTML=L.filter(k=>!k.d).map(row).join('')||'<li>Alles is geboekt.</li>'}
 // Activiteiten per locatie: [naam, uitleg, zoekterm Google Maps, label]
 const AC={"MNL": {"n": "Manila", "d": [["Eerste avond rustig", "Je landt om 21:30. Eten bij Mall of Asia, dan slapen.", "SM Mall of Asia, Pasay", ""], ["Uitgaan in Poblacion", "De uitgaansbuurt van Makati. Leuk voor 13 feb, maar je vlucht gaat om 07:15.", "Poblacion, Makati", ""]], "e": []}, "ELN": {"n": "El Nido", "d": [["Eilandhoppen, tour A", "Met de boot langs Big Lagoon en verborgen strandjes.", "Big Lagoon, El Nido, Palawan", "boek"], ["Kajakken in Big Lagoon", "Motorboten mogen er niet in, een kajak wel.", "Big Lagoon, El Nido, Palawan", ""], ["Nacpan Beach", "Lang, breed strand ten noorden van het dorp. Ook hostelfeesten.", "Nacpan Beach, El Nido, Palawan", ""], ["Zonsondergang bij Las Cabanas", "Strand net buiten het dorp, aan de westkant.", "Las Cabanas Beach, El Nido", ""]], "e": [["Trattoria Altrove", "Italiaans", "Trattoria Altrove, El Nido"], ["Happiness Beach Bar", "strandbar", "Happiness Beach Bar, El Nido"], ["Big Bad Thai", "Thais", "Big Bad Thai, El Nido"]]}, "TAO": {"n": "Tao-expeditie", "d": [["Snorkelen onderweg", "Elke dag andere eilanden en riffen.", "", ""], ["Slapen in basiskampen", "Bamboehutten aan het strand, zonder wifi.", "", ""], ["Tao Beach Farm", "De boerderij van Tao in Noord-Palawan.", "", ""]], "e": [["De crew kookt", "vis en groente van de eilanden", ""]]}, "COR": {"n": "Coron", "d": [["Kayangan Lake", "Korte klim, dan zwemmen in glashelder water.", "Kayangan Lake, Coron, Palawan", "boek"], ["Wrakduiken", "Japanse schepen uit 1944, sommige ook snorkelbaar.", "Coron Bay wrecks, Coron, Palawan", "boek"], ["Barracuda Lake", "Hoe dieper je duikt, hoe warmer het water.", "Barracuda Lake, Coron, Palawan", ""], ["Mount Tapyas", "Ruim 700 treden, uitzicht bij zonsondergang.", "Mount Tapyas, Coron, Palawan", ""], ["Maquinit Hot Spring", "Warme zoutwaterbron aan zee.", "Maquinit Hot Spring, Coron, Palawan", ""]], "e": [["Trattoria Altrove", "Italiaans", "Trattoria Altrove, Coron"], ["Winnie's Restaurant", "Filipijns en internationaal", "Winnie's Restaurant, Coron, Palawan"], ["Santino's Grill", "grill", "Santino's Grill, Coron, Palawan"]]}, "MAL": {"n": "Malapascua", "d": [["Duiken met voshaaien", "Boten gaan tussen 04:30 en 05:30 naar Kimud Shoal.", "Kimud Shoal, Cebu", "boek"], ["Bounty Beach", "Het hoofdstrand, met bars en duikscholen.", "Bounty Beach, Malapascua", ""], ["Dagtocht Kalanggaman", "Smalle zandbank voor de kust van Leyte.", "Kalanggaman Island", "boek"], ["Rondje eiland", "Er rijden geen auto’s. Loop naar de vuurtoren.", "Malapascua Lighthouse", ""]], "e": [["Ocean Vida", "aan het strand, happy hour", "Ocean Vida, Malapascua"], ["Angelina", "Italiaans", "Angelina Restaurant, Malapascua"], ["Amihan", "pizza", "Amihan Restaurant, Malapascua"]]}, "BOH": {"n": "Bohol", "d": [["Chocolate Hills", "Ruim 1.200 ronde heuvels in het binnenland.", "Chocolate Hills Complex, Carmen, Bohol", ""], ["Tarsiers kijken", "Ga naar het reservaat in Corella en wees stil.", "Philippine Tarsier Sanctuary, Corella, Bohol", ""], ["Loboc River", "Varen tussen de palmen, met lunch aan boord.", "Loboc River Cruise, Bohol", "boek"], ["Alona Beach", "Strand en bars op Panglao.", "Alona Beach, Panglao, Bohol", ""]], "e": [["Garlic 'n Lemon Bistro", "bistro", "Garlic n Lemon Bistro, Panglao"], ["Hayahay", "pizza aan het strand", "Hayahay Restaurant, Alona Beach"], ["Bohol Bee Farm", "eigen teelt", "Bohol Bee Farm, Panglao"]]}, "CAM": {"n": "Camiguin", "d": [["White Island", "Witte zandbank zonder bomen. Ga vroeg, neem een hoed mee.", "White Island, Mambajao, Camiguin", "vroeg"], ["Sunken Cemetery", "Snorkelen bij een begraafplaats die in zee zakte.", "Sunken Cemetery, Catarman, Camiguin", ""], ["Katibawasan Falls", "Hoge waterval met een koud bad.", "Katibawasan Falls, Camiguin", ""], ["Ardent Hot Springs", "Warmwaterbron op de flank van de vulkaan.", "Ardent Hot Springs, Camiguin", ""]], "e": [["La Dolce Vita", "pizza uit de houtoven", "La Dolce Vita, Mambajao, Camiguin"], ["Guerrera", "Aziatisch, aan de rijstvelden", "Guerrera, Yumbing, Camiguin"]]}, "SIA": {"n": "Siargao", "d": [["Surfen bij Cloud 9", "De bekendste golf van het land. Beginners krijgen les op rustigere plekken.", "Cloud 9, General Luna, Siargao", "boek"], ["Drie eilanden", "Naked, Daku en Guyam in één boottocht.", "Daku Island, Siargao", "boek"], ["Magpupungko", "Natuurlijke rotsbaden, alleen bij eb.", "Magpupungko Rock Pools, Siargao", ""], ["Sugba Lagoon", "Groene lagune: suppen, zwemmen en springen.", "Sugba Lagoon, Siargao", "boek"], ["Scooter langs de palmen", "Rij noordwaarts door de kokosbossen.", "Coconut Trees View Deck, Siargao", ""], ["Feest in General Luna", "Elke avond een andere bar.", "General Luna, Siargao", ""]], "e": [["CEV", "kinilaw en ceviche", "CEV Siargao, General Luna"], ["Kermit", "pizza", "Kermit Siargao, General Luna"], ["Bravo", "paella aan zee", "Bravo Restaurant, General Luna"], ["Shaka", "ontbijt bij Cloud 9", "Shaka Siargao, Cloud 9"]]}};
@@ -720,7 +790,7 @@ $('bk-s').onchange=e=>{if(BF){bkNear(+e.target.value);BF.turnToPage(+e.target.va
 $('bk-z').onclick=()=>{if(!BF)return;const i=BF.getCurrentPageIndex();$('bz-i').src=bSrc(i);$('bz-i').alt='Pagina '+(i+1)+': '+BP[i];$('bz').hidden=false;$('bz').scrollTo(0,0);document.body.style.overflow='hidden';$('bz-x').focus()};
 $('bz-x').onclick=bzClose;
 document.addEventListener('keydown',e=>{if(!$('bz').hidden){if(e.key==='Escape')bzClose();return}if(!BF||document.querySelector('main').dataset.tab!=='b'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')BF.flipNext();if(e.key==='ArrowLeft')BF.flipPrev()});
-function kTab(v){document.querySelector('main').dataset.tab=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));if(v!=='r'){stopPlay();$('vid').pause()}if(v==='k')kRender();if(v==='a')aRender();if(v==='b'){if(BF)BF.update();else bkOpen()}try{history.replaceState(null,'',v==='k'?'#kosten':v==='a'?'#doen':v==='b'?'#boekje':location.pathname+location.search)}catch(e){}}
+function kTab(v){document.querySelector('main').dataset.tab=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));if(v!=='r'){stopPlay();$('vid').pause()}if(v==='k')kRender();if(v==='a')aRender();if(v==='x')xRender();scrollTo(0,0);if(v==='b'){if(BF)BF.update();else bkOpen()}try{history.replaceState(null,'',v==='k'?'#kosten':v==='a'?'#doen':v==='b'?'#boekje':v==='x'?'#extra':location.pathname+location.search)}catch(e){}}
 const kNum=q=>{const n=parseFloat(String(q).replace(',','.'));return isFinite(n)&&n>=0?n:null};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.t)kTab(b.dataset.t);
@@ -729,7 +799,59 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='k-res'){if(confirm('Alle ingevulde bedragen op dit toestel wissen?')){KS={o:{},x:[]};kSave();kRender()}}
   else if(b.id==='kn-ok'){const n=$('kn-n').value.trim(),v=kNum($('kn-v').value);if(!n){$('kn-n').focus();return}if(v==null){$('kn-v').focus();return}KS.x.push({id:'x'+Date.now(),n:'🧾 '+n,s:'Zelf toegevoegd',v,u:$('kn-u').value,d:1,own:1});$('kn-n').value=$('kn-v').value='';kSave();kRender()}});
 document.addEventListener('change',e=>{const q=e.target.dataset;if(q.kv)kSet(q.kv,{v:kNum(e.target.value)});else if(q.ku)kSet(q.ku,{u:e.target.value})});
-render();if(location.hash==='#kosten')kTab('k');if(location.hash==='#doen')kTab('a');if(location.hash==='#boekje')kTab('b');
+// ===== Extra: 3 tools en 3 fun-dingen =====
+const ZI=[["Hallo / hoe gaat het?", "Kumusta?", "Kumusta?"], ["Goed", "Mabuti", "Maayo"], ["Dank je (wel)", "Salamat (po)", "Salamat"], ["Graag gedaan", "Walang anuman", "Walay sapayan"], ["Ja / nee", "Oo / Hindi", "Oo / Dili"], ["Alsjeblieft (iets vragen)", "Pakiusap", "Palihug"], ["Sorry", "Pasensya na", "Pasayloa ko"], ["Oké / prima", "Sige", "Sige"], ["Ik begrijp het niet", "Hindi ko naiintindihan", "Wala ko kasabot"], ["Spreek je Engels?", "Marunong ka bang mag-Ingles?", "Kahibalo ka mo-Iningles?"], ["Doei, pas goed op!", "Ingat!", "Amping!"], ["Goedemorgen", "Magandang umaga", "Maayong buntag"], ["Goedemiddag", "Magandang hapon", "Maayong hapon"], ["Goedenavond", "Magandang gabi", "Maayong gabii"], ["Hoe heet jij?", "Ano ang pangalan mo?", "Unsa imong ngalan?"], ["Ik heet …", "Ako si …", "Ako si …"], ["Wij komen uit Nederland", "Taga-Netherlands kami", "Taga-Netherlands mi"], ["Lekker!", "Masarap!", "Lami!"], ["Water", "Tubig", "Tubig"], ["Rijst", "Kanin", "Kan-on"], ["Nog één bier", "Isa pang beer", "Usa pa ka beer"], ["Is het pittig?", "Maanghang ba?", "Halang ba?"], ["Ik heb honger", "Gutom na ako", "Gigutom ko"], ["Ik zit vol", "Busog na ako", "Busog na ko"], ["Hoeveel is alles samen?", "Magkano lahat?", "Pila tanan?"], ["Waar is de wc?", "Nasaan ang CR?", "Asa ang CR?"], ["Stop hier! (jeepney)", "Para po!", "Para!"], ["Hier is mijn betaling", "Bayad po", "Bayad"], ["Links / rechts", "Kaliwa / Kanan", "Wala / Tuo"], ["Rechtdoor", "Diretso", "Diretso"], ["Hoe ver is het?", "Gaano kalayo?", "Unsa ka layo?"], ["Hoeveel kost het?", "Magkano?", "Pila?"], ["Te duur!", "Ang mahal!", "Mahal kaayo!"], ["Kan het goedkoper?", "Pwede tawad?", "Pwede hangyo?"], ["Geld", "Pera", "Kwarta"], ["Proost!", "Tagay! / Mabuhay!", "Tagay!"], ["Kom op, we gaan!", "Tara na!", "Tara na!"], ["Mooi!", "Ang ganda!", "Nindot!"], ["Wat is het heet!", "Ang init!", "Init kaayo!"], ["Ik ben dronken", "Lasing na ako", "Hubog na ko"], ["Help!", "Tulong!", "Tabang!"], ["Dokter", "Doktor", "Doktor"], ["Ziekenhuis", "Ospital", "Ospital"], ["Bel de politie", "Tumawag ng pulis", "Tawag og pulis"]];
+const PAK=["Paspoort (6+ maanden geldig) + kopie", "eTravel-registratie (online, vóór vertrek)", "Retourticket (vragen ze bij aankomst)", "Cash in euro’s + pinpas", "Wereldstekker + powerbank", "Dry bag voor de boten", "Rifvriendelijke zonnebrand", "Snorkelmasker", "Waterschoenen", "Muggenspray (DEET)", "Regenjack (Siargao)", "Reisapotheek + ORS-zakjes", "Microvezelhanddoek", "Zaklamp (Tao-kampen)", "Waterfles", "Zelfgemaakte weetjeskaartjes"];
+const OP=['Zing het refrein van je guilty pleasure, met armgebaren.','Bestel het volgende drankje in het Tagalog.','Leer een local een Nederlands woord.','Maak een groepsfoto met een onbekende.','Praat vijf minuten alleen in vragen.','Doe de voshaai na bij het zwembad.','Regel een korting met “Pwede tawad?”.','Laat de groep je outfit voor morgen kiezen.','Vertel je gênantste vakantieverhaal.','Eet iets waarvan je niet weet wat het is.','Geef de crew of het personeel een oprecht compliment.','Speel een potje basketbal met locals.','Spreek iedereen een uur aan met Kuya of Ate.','Zing een duet met wie de groep aanwijst.'];
+const RV=['Wie betaalt het rondje?','Wie zingt er eerst?','Wie krijgt het slechtste bed?','Wie springt er als eerste in?','Wie regelt het vervoer?','Wie onderhandelt over de prijs?'];
+const QZ=[['Hoeveel eilanden tellen de Filipijnen?','7.641','3.204','12.480'],['Wat betekent “Ang ganda!”?','Wat mooi!','Wat duur!','Tot ziens!'],['Hoe zeg je “lekker” in het Bisaya?','Lami!','Masarap!','Sige!'],['Waar staat “CR” voor?','Comfort room, de wc','City road, de hoofdweg','Cash register, de kassa'],['Welk dier heeft ogen zo groot als zijn hersenen?','De tarsier','De voshaai','De waterbuffel'],['Waarvan zijn jeepneys oorspronkelijk gemaakt?','Amerikaanse legerjeeps','Spaanse koetsen','Japanse vissersboten'],['Wanneer hangt de vlag met rood boven?','In oorlogstijd','Op Nieuwjaar','Bij een orkaan'],['Wat is kinilaw?','Rauwe vis in azijn of calamansi','Gestoofd varken','IJs met bonen'],['Wat roep je om uit een jeepney te stappen?','Para po!','Tagay!','Ingat!'],['Waar duik je met voshaaien?','Malapascua','Camiguin','Manila'],['Wat is de populairste sport?','Basketbal','Voetbal','Surfen'],['Wat betekent snel je wenkbrauwen optrekken?','Ja, of hoi','Ga weg','Ik snap het niet'],['Wat is er bijzonder aan Barracuda Lake?','Dieper is het water warmer','Het water is roze','Er mag niet gezwommen worden'],['Hoeveel zonnestralen staan er op de vlag?','8','3','12'],['Wat zeg je bij het proosten?','Tagay!','Palihug!','Magkano!']];
+const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n},shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const XT=[['peso','💱 Peso'],['pak','🎒 Paklijst'],['zin','💬 Zinnen'],['rad','🎡 Rad'],['kar','🎤 Karaoke'],['quiz','🧠 Quiz']];
+let xT=LS('ph-xt','peso'),zL='t',zQ='',QS=null,rAng=0,rBusy=false,opT='Trek een opdracht. Gelukt? Dan verdien je een karaokekaart.';if(!XT.some(q=>q[0]===xT))xT='peso';
+const maten=()=>{const c=LS('ph-crew',null);return Array.isArray(c)&&c.length>1?c:['Pieter','Tijn','Sha','Sophie']},cards=()=>{const c=LS('ph-kaart',{Tijn:3});return c&&typeof c==='object'?c:{}};
+const eu=v=>v.toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),ps=v=>'₱ '+Math.round(v).toLocaleString('nl-NL');
+function xRender(){SS('ph-xt',xT);$('x-nav').innerHTML=XT.map(q=>`<button class="chip" type="button" data-x="${q[0]}" aria-pressed="${q[0]===xT}">${q[1]}</button>`).join('');
+  const P=$('x-p'),box=(h,b)=>{P.innerHTML=`<div class="xb"><h2>${h}</h2>${b}</div>`};
+  if(xT==='peso'){const k=LS('ph-koers',68.59);box('Pesorekenaar',`<div class="pe"><label>Peso ₱<input id="pe-p" type="number" inputmode="decimal" min="0" placeholder="0"></label><label>Euro €<input id="pe-e" type="number" inputmode="decimal" min="0" placeholder="0"></label></div><div class="qk">${[50,100,250,500,1000,5000].map(v=>`<button class="chip" type="button" data-pp="${v}">₱ ${v.toLocaleString('nl-NL')}</button>`).join('')}</div><label class="xl">Delen met hoeveel personen?<input id="pe-n" type="number" inputmode="numeric" min="1" max="20" value="${st.p}"></label><div class="big" id="pe-u" aria-live="polite">Tik een bedrag in</div><label class="xl">Koers: € 1 is ₱ …<input id="pe-k" type="number" inputmode="decimal" min="1" step="0.01" value="${k}"></label><p class="off">Standaard is de koers van 23 december 2026. Bij pinnen komen er vaak kosten bij.</p>`)}
+  if(xT==='pak'){const S=LS('ph-pak',{c:{},x:[]}),A=PAK.concat(S.x),n=A.filter(q=>S.c[q]).length;box('Paklijst',`<div><b>${n} van ${A.length}</b> ingepakt</div><div class="pbar"><i style="width:${n/A.length*100}%"></i></div><ul class="pk">${A.map((q,i)=>`<li><label><input type="checkbox" data-pk="${esc(q)}"${S.c[q]?' checked':''}><span>${esc(q)}</span></label>${i>=PAK.length?`<button class="rm" type="button" data-pd="${esc(q)}" aria-label="Verwijder ${esc(q)}">✕</button>`:''}</li>`).join('')}</ul><div class="knew"><input id="pk-n" placeholder="Zelf iets toevoegen" aria-label="Zelf iets toevoegen"><button class="btn" id="pk-ok" type="button">Toevoegen</button></div>`)}
+  if(xT==='zin'){box('Zinnen',`<div class="qk"><button class="chip" type="button" data-zl="t" aria-pressed="${zL==='t'}">Tagalog</button><button class="chip" type="button" data-zl="b" aria-pressed="${zL==='b'}">Bisaya</button></div><p class="off">${zL==='t'?'Voor Manila, El Nido, Tao en Coron.':'Voor Cebu, Malapascua, Bohol, Camiguin en Siargao.'} Tik op een zin om hem groot te laten zien.</p><input id="zi-q" type="search" placeholder="Zoek, bijvoorbeeld: bier" aria-label="Zoek een zin" value="${esc(zQ)}"><ul class="zi" id="zi-l"></ul>`);zList()}
+  if(xT==='rad'){const C=maten(),n=C.length,kl=['#8a1d8f','#e0207f','#5a1284','#c2410c'],pt=(a,q)=>{const x=(a-90)*Math.PI/180;return (100+q*Math.cos(x)).toFixed(2)+','+(100+q*Math.sin(x)).toFixed(2)},w=360/n;
+    box('Rad van pech',`<label class="xl">De vraag<select id="ra-v">${RV.map(q=>`<option>${q}</option>`).join('')}</select></label><div class="rad"><svg viewBox="0 0 200 200" id="ra-s" style="transform:rotate(${rAng}deg)" role="img" aria-label="Rad met namen">${C.map((q,i)=>`<path d="M100,100L${pt(i*w,100)}A100,100 0 ${w>180?1:0} 1 ${pt((i+1)*w,100)}Z" fill="${i===n-1&&n%4===1?kl[1]:kl[i%4]}"/><text transform="rotate(${(i+.5)*w} 100 100) translate(100 34)">${esc(q.slice(0,9))}</text>`).join('')}<circle cx="100" cy="100" r="13" fill="#ffe45e"/></svg></div><p class="uit" id="ra-u" aria-live="polite"></p><button class="btn vol" id="ra-go" type="button">Draai</button><label class="xl">Wie doen er mee? (komma ertussen)<input id="ra-n" value="${esc(C.join(', '))}"></label>`)}
+  if(xT==='kar'){const C=maten(),K=cards();box('Karaokekaarten',`<ul class="ka">${C.map(q=>{const n=K[q]||0;return `<li><div><b>${esc(q)} · ${n}</b><span aria-hidden="true">${n?'🎤'.repeat(Math.min(n,12)):'nog geen kaarten'}</span></div><button type="button" data-km="${esc(q)}" aria-label="Kaart inzetten voor ${esc(q)}">−</button><button type="button" data-kp="${esc(q)}" aria-label="Kaart erbij voor ${esc(q)}">+</button></li>`}).join('')}</ul><div class="opd" id="ka-o" aria-live="polite">${esc(opT)}</div><button class="btn vol" id="ka-go" type="button">Trek een opdracht</button><p class="off">Min is een kaart inzetten: jij kiest het liedje en wie er zingt. Namen wijzig je bij het Rad.</p>`)}
+  if(xT==='quiz')qShow(box)}
+function qShow(box){const best=LS('ph-quiz',0);if(!QS){box('Filipijnen-quiz',`<p style="margin:0">Tien vragen over eten, taal en eilanden. De antwoorden staan in het boekje.</p>${best?`<div>Beste score: <b>${best} van 10</b></div>`:''}<button class="btn vol" id="qz-go" type="button">Start</button>`);return}
+  if(QS.i>=10){const s=QS.s,b=s>best;if(b)SS('ph-quiz',s);box(s+' van 10',`<div class="pbar"><i style="width:${s*10}%"></i></div><p class="uit">${s>8?'Halve local. Mabuhay!':s>5?'Prima, jij mag bestellen.':'Lees het boekje nog een keer.'}</p>${b?'<div>Nieuw record!</div>':''}<button class="btn vol" id="qz-go" type="button">Nog een keer</button>`);return}
+  const q=QS.q[QS.i];box(`Vraag ${QS.i+1} van 10`,`<div class="pbar"><i style="width:${QS.i*10}%"></i></div><b style="font-size:1.12rem">${q[0]}</b><div class="qa">${QS.o.map((a,j)=>`<button type="button" data-qa="${j}">${a}</button>`).join('')}</div><div id="qz-n" aria-live="polite"></div>`)}
+function qNext(){QS.o=QS.i<10?shuf(QS.q[QS.i].slice(1)):[];QS.w=0}
+function zList(){const f=zQ.trim().toLowerCase(),L=ZI.filter(z=>!f||z.join(' ').toLowerCase().includes(f)),v=zVoice();$('zi-l').innerHTML=L.map(z=>{const w=z[zL==='t'?1:2];return `<li><button class="z" type="button" data-zz="${esc(w)}" data-zn="${esc(z[0])}"><b>${esc(w)}</b><small>${esc(z[0])}</small></button>${v&&zL==='t'?`<button class="sp" type="button" data-zs="${esc(w)}" aria-label="Luister naar ${esc(w)}">🔊</button>`:''}</li>`}).join('')||'<li style="padding:14px 0">Niets gevonden. Probeer een ander woord.</li>'}
+const zVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^(fil|tl)/i.test(v.lang))}catch(e){return null}};
+function peso(f){const k=kNum($('pe-k').value)||68.59,n=Math.max(1,Math.round(kNum($('pe-n').value)||1));let p=kNum($('pe-p').value),e=kNum($('pe-e').value);
+  if(f==='k')SS('ph-koers',k);if(f==='e'){p=e==null?null:e*k;$('pe-p').value=p==null?'':Math.round(p)}else{e=p==null?null:p/k;$('pe-e').value=e==null?'':e.toFixed(2)}
+  $('pe-u').textContent=e==null?'Tik een bedrag in':n>1?eu(e/n)+' p.p. ('+ps(p/n)+')':eu(e)+' is '+ps(p)}
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='pe-p'||i==='pe-n')peso('p');if(i==='pe-e')peso('e');if(i==='pe-k')peso('k');if(i==='zi-q'){zQ=e.target.value;zList()}});
+document.addEventListener('change',e=>{const q=e.target.dataset;if(q.pk!==undefined){const S=LS('ph-pak',{c:{},x:[]});if(e.target.checked)S.c[q.pk]=1;else delete S.c[q.pk];SS('ph-pak',S);xRender()}
+  if(e.target.id==='ra-n'){const c=[...new Set(e.target.value.split(',').map(s=>s.trim().slice(0,20)).filter(Boolean))].slice(0,10);if(c.length>1){SS('ph-crew',c);rAng=0}xRender();if(c.length<2)$('ra-u').textContent='Vul minstens 2 namen in.'}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+  if(q.x){xT=q.x;zQ='';xRender();const c=document.querySelector('#x-nav [aria-pressed=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
+  else if(q.pp){$('pe-p').value=q.pp;peso('p')}
+  else if(b.id==='pk-ok'){const n=$('pk-n').value.trim(),S=LS('ph-pak',{c:{},x:[]});if(!n){$('pk-n').focus();return}if(!PAK.concat(S.x).includes(n))S.x.push(n);SS('ph-pak',S);xRender()}
+  else if(q.pd!==undefined){const S=LS('ph-pak',{c:{},x:[]});S.x=S.x.filter(n=>n!==q.pd);delete S.c[q.pd];SS('ph-pak',S);xRender()}
+  else if(q.zl){zL=q.zl;xRender()}
+  else if(q.zz!==undefined){$('zo').innerHTML=`<b>${esc(q.zz)}</b><span>${esc(q.zn)}</span><span>Tik om te sluiten</span>`;$('zo').hidden=false;$('zo').focus()}
+  else if(b.id==='zo')b.hidden=true;
+  else if(q.zs!==undefined){try{const u=new SpeechSynthesisUtterance(q.zs);u.voice=zVoice();u.lang='fil-PH';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
+  else if(b.id==='ra-go'){if(rBusy)return;const C=maten(),i=rnd(C.length),w=360/C.length,doel=360-(i+.2+rnd(600)/1000)*w,stil=matchMedia('(prefers-reduced-motion: reduce)').matches;rBusy=true;rAng=Math.ceil(rAng/360)*360+360*5+doel;const s=$('ra-s'),v=$('ra-v').value;b.disabled=true;$('ra-u').textContent='';s.style.transition=stil?'none':'transform 4s cubic-bezier(.12,.75,.1,1)';s.style.transform=`rotate(${rAng}deg)`;
+    setTimeout(()=>{rBusy=false;const u=$('ra-u');if(u){u.textContent=v.replace(/^Wie/,C[i]).replace('?','!');$('ra-go').disabled=false}if(navigator.vibrate)navigator.vibrate(120)},stil?50:4100)}
+  else if(q.kp!==undefined||q.km!==undefined){const K=cards(),n=q.kp!==undefined?q.kp:q.km;K[n]=Math.max(0,(K[n]||0)+(q.kp!==undefined?1:-1));SS('ph-kaart',K);xRender()}
+  else if(b.id==='ka-go'){let n;do n=OP[rnd(OP.length)];while(n===opT);opT=n;$('ka-o').textContent=n}
+  else if(b.id==='qz-go'){QS={q:shuf(QZ).slice(0,10),i:0,s:0};qNext();xRender()}
+  else if(q.qa!==undefined&&QS&&!QS.w){QS.w=1;const g=QS.q[QS.i][1],j=+q.qa;document.querySelectorAll('.qa button').forEach((k,n)=>{if(QS.o[n]===g)k.classList.add('g');else if(n===j)k.classList.add('f');k.disabled=true});if(QS.o[j]===g)QS.s++;$('qz-n').innerHTML=`<p style="margin:0 0 10px">${QS.o[j]===g?'Goed!':'Helaas, het is: '+g.replace(/!$/,'')+'.'}</p><button class="btn vol" id="qz-v" type="button" style="width:100%">${QS.i===9?'Bekijk je score':'Volgende'}</button>`;$('qz-v').focus()}
+  else if(b.id==='qz-v'){QS.i++;qNext();xRender()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zo').hidden=true;if(e.key==='Enter'&&/^(pk-n|an-n|kn-n|kn-v)$/.test(e.target.id)){e.preventDefault();$({'pk-n':'pk-ok','an-n':'an-ok','kn-n':'kn-ok','kn-v':'kn-ok'}[e.target.id]).click()}});
+// Offline: na één bezoek werkt de site ook zonder internet
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('x-off').textContent='📴 Deze site werkt nu ook zonder internet. Alleen Google Maps en de film niet.'}).catch(()=>{})}
+render();if(location.hash==='#extra')kTab('x');if(location.hash==='#kosten')kTab('k');if(location.hash==='#doen')kTab('a');if(location.hash==='#boekje')kTab('b');
 </script>
 </body>
 </html>
